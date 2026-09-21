@@ -1,0 +1,20 @@
+[Unit]
+Description=Initialize RZ 16 touchpad ACPI resources before I2C enumeration
+After=systemd-modules-load.service systemd-udev-trigger.service
+Before=display-manager.service
+ConditionPathExists=/usr/bin/acpidbg
+ConditionPathExists=/sys/firmware/acpi/tables/DSDT
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 -I /usr/local/libexec/rz16-touchpad.py
+RemainAfterExit=yes
+TimeoutStartSec=240
+RuntimeDirectory=rz16-touchpad
+RuntimeDirectoryMode=0700
+RuntimeDirectoryPreserve=yes
+Environment=PYTHONUNBUFFERED=1
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
